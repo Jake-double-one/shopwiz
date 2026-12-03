@@ -28,6 +28,9 @@ RUN npm ci --omit=dev --no-audit --no-fund
 
 # ---- runtime: server + built client, production deps only ----
 FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+# Alpine's security fixes (OpenSSL, BusyBox, ...) arrive before the Node image is rebuilt – take them
+# with every build. Node itself is not an Alpine package and stays what the digest above says
+RUN apk upgrade --no-cache
 # the same build info for the server: GET /healthz and /api/version tell which version runs
 ARG APP_VERSION=dev
 ARG GIT_SHA=
