@@ -5,6 +5,10 @@ on:
     branches: [main]
     tags: ['v*']
   pull_request:
+  # every night main is built again: the code is the same, but the image takes Alpine's security
+  # updates of the day (the Dockerfile runs "apk upgrade"). The dependency audit follows each build
+  schedule:
+    - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
       ref:
@@ -45,7 +49,7 @@ jobs:
 
   image:
     needs: test
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -76,10 +80,10 @@ jobs:
         with:
           images: ${{ steps.name.outputs.image }}
           flavor: latest=false
-          # main → latest + sha-…; tag v0.1.0 / v.0.1.0 → 0.1.0 and the tag itself; manual run → the given ref
+          # main (a push or the nightly build) → latest + sha-…; tag v0.1.0 / v.0.1.0 → 0.1.0 and the tag itself; manual run → the given ref
           tags: |
-            type=raw,value=latest,enable=${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-            type=sha,enable=${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+            type=raw,value=latest,enable=${{ (github.event_name == 'push' || github.event_name == 'schedule') && github.ref == 'refs/heads/main' }}
+            type=sha,enable=${{ (github.event_name == 'push' || github.event_name == 'schedule') && github.ref == 'refs/heads/main' }}
             type=match,pattern=v\.?(\d+\.\d+\.\d+.*),group=1,enable=${{ startsWith(github.ref, 'refs/tags/') }}
             type=ref,event=tag
             type=match,pattern=v\.?(\d+\.\d+\.\d+.*),group=1,value=${{ inputs.ref }},enable=${{ github.event_name == 'workflow_dispatch' }}

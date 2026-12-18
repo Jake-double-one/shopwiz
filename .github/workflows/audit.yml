@@ -1,10 +1,14 @@
 name: Dependency audit
 
-# Every night, and by hand: known vulnerabilities in the npm packages and in the published image
-# (Alpine packages, Node itself, the bundled packages). A red run means: look, and update.
+# After every build of main – the nightly one included (ci.yml) – and by hand: known vulnerabilities
+# in the npm packages and in the published image (Alpine packages, Node itself, the bundled
+# packages). It runs after the build, not at a time of its own: scheduled runs start hours late, and
+# the scan must see the image of that night. A red run means: look, and update.
 on:
-  schedule:
-    - cron: '17 4 * * *'
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -14,6 +18,8 @@ permissions:
 jobs:
   npm:
     name: npm packages
+    # a build that a newer one replaced publishes nothing – the newer one brings its own audit
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -31,6 +37,8 @@ jobs:
 
   runtime:
     name: Node in the image
+    # a build that a newer one replaced publishes nothing – the newer one brings its own audit
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     steps:
       # the SQLite inside Node is no Alpine package – Trivy can't see it. Node's own security
@@ -46,6 +54,8 @@ jobs:
 
   image:
     name: published image
+    # a build that a newer one replaced publishes nothing – the newer one brings its own audit
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     steps:
       - name: Scan ghcr.io/jake-double-one/shopwiz:latest
