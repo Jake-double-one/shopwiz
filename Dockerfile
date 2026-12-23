@@ -3,7 +3,7 @@
 # the base image is pinned to a digest (Dependabot moves it along) – a tag alone could change under us
 
 # ---- build the client (platform independent, so always on the native build platform) ----
-FROM --platform=$BUILDPLATFORM node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 AS build
+FROM --platform=$BUILDPLATFORM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -21,13 +21,13 @@ RUN npm run build
 
 # ---- production dependencies: pure JavaScript (no native modules), so they are installed once
 #      natively and copied into every platform's image – npm never runs under emulation ----
-FROM --platform=$BUILDPLATFORM node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 AS deps
+FROM --platform=$BUILDPLATFORM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund
 
 # ---- runtime: server + built client, production deps only ----
-FROM node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+FROM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
 # Alpine's security fixes (OpenSSL, BusyBox, ...) arrive before the Node image is rebuilt – take them
 # with every build. Node itself is not an Alpine package and stays what the digest above says
 RUN apk upgrade --no-cache
