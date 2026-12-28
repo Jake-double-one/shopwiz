@@ -7,6 +7,7 @@
   import { toggleItem, setParked } from '../lib/actions.js';
   import { formatAmount } from '../../../shared/parse.js';
   import { prefs, swipeAction } from '../lib/prefs.svelte.js';
+  import { fromAction } from 'svelte/attachments';
   import { swipeable } from '../lib/swipe.js';
 
   /** bought: list group – the other shop it was checked off in */
@@ -20,9 +21,9 @@
   const label = $derived(sw.action === 'check' ? t(item.checked ? 'swipe.uncheck' : 'swipe.check') : t('swipe.park'));
 </script>
 
-<li use:swipeable={swipeParams} class:swipe-on={prefs.swipe !== 'off'} class:moving={sw.swiping || sw.settling} class:settling={sw.settling} style:--dx={sw.dx ? `${sw.dx}px` : null}>
+<li {@attach fromAction(swipeable, () => swipeParams)} class={{ 'swipe-on': prefs.swipe !== 'off', moving: sw.swiping || sw.settling, settling: sw.settling }} style:--dx={sw.dx ? `${sw.dx}px` : null}>
   {#if sw.dx}<SwipeStrip dx={sw.dx} action={sw.action} armed={sw.armed} {label} />{/if}
-  <button class="row" class:done={item.checked} class:prio-up={prio > 0} class:prio-down={prio < 0} role="checkbox" aria-checked={item.checked} aria-describedby={prio ? `fprio-${item.id}` : undefined} onclick={() => toggleItem(item)}>
+  <button class={['row', { done: item.checked, 'prio-up': prio > 0, 'prio-down': prio < 0 }]} role="checkbox" aria-checked={item.checked} aria-describedby={prio ? `fprio-${item.id}` : undefined} onclick={() => toggleItem(item)}>
     <span class="box">
       {#if item.checked}<Icon name="check" size={20} />{:else if prio}<span class="prio-in"><PrioIcon {prio} size={16} /></span>{/if}
       {#if prio}<span class="prio-mark"><PrioIcon {prio} size={12} /></span>{/if}

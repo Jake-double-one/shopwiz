@@ -15,7 +15,7 @@
   const pick = (id) => (skin = setTheme(id));
 </script>
 
-<div class="prefs" class:compact>
+<div class={['prefs', { compact }]}>
   <label class="lang">
     <span class="sr-only">{t('prefs.language')}</span>
     <select class="select small" value={i18n.lang} onchange={(e) => setLang(e.target.value)} aria-label={t('prefs.language')}>

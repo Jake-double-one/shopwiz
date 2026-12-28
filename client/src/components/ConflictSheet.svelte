@@ -49,7 +49,7 @@
       </header>
       <div class="options">
         {#each c.options as o, i (i)}
-          <button class="opt" class:current={isCurrent(c, o.value)} onclick={() => resolveConflict(c, i)}>
+          <button class={['opt', { current: isCurrent(c, o.value) }]} onclick={() => resolveConflict(c, i)}>
             <span class="val">{show(c.field, o.value)}</span>
             <span class="micro">{o.byName} · {clock(o.at)}</span>
             {#if isCurrent(c, o.value)}<span class="micro now">{t('conflict.current')}</span>{/if}

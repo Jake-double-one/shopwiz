@@ -7,6 +7,7 @@
   import { toggleItem, setParked, editItem } from '../lib/actions.js';
   import { formatAmount, stepAmount } from '../../../shared/parse.js';
   import { prefs, swipeAction } from '../lib/prefs.svelte.js';
+  import { fromAction } from 'svelte/attachments';
   import { swipeable } from '../lib/swipe.js';
 
   /** inactive: row of the shadow list – tapping puts it back on the list */
@@ -48,16 +49,8 @@
 </script>
 
 <li
-  use:swipeable={swipeParams}
-  class="item"
-  class:checked={item.checked}
-  class:inactive
-  class:fresh
-  class:prio-up={prio > 0}
-  class:prio-down={prio < 0}
-  class:swiping={sw.swiping}
-  class:settling={sw.settling}
-  class:swipe-on={prefs.swipe !== 'off'}
+  {@attach fromAction(swipeable, () => swipeParams)}
+  class={['item', { checked: item.checked, inactive, fresh, 'prio-up': prio > 0, 'prio-down': prio < 0, swiping: sw.swiping, settling: sw.settling, 'swipe-on': prefs.swipe !== 'off' }]}
   style:--dx={dx ? `${dx}px` : null}
   data-id={item.id}>
   {#if dx}<SwipeStrip {dx} {action} {armed} label={stripLabel} />{/if}

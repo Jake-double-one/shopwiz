@@ -374,7 +374,7 @@
         {#if !spaces.length}<p class="muted">{t('admin.none')}</p>{/if}
         <ul class="rows">
           {#each spaces as s (s.id)}
-            <li class="rowcard" class:gone={s.deletedAt}>
+            <li class={['rowcard', { gone: s.deletedAt }]}>
               <div class="main-line">
                 <b class="name">{s.name}</b>
                 <span class="mono sid">{formatSpaceId(s.id)}</span>

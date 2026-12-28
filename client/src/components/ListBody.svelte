@@ -6,6 +6,7 @@
   import { listTree, posBetween, dropPos, translationOf, listItems, viewItem, boughtAt, linkedLists } from '../lib/model.js';
   import { moveItem, moveGroup, clearChecked, clearParked, editItem, addEntry } from '../lib/actions.js';
   import { toast } from '../lib/toast.svelte.js';
+  import { fromAction } from 'svelte/attachments';
   import { sortable } from '../lib/sortable.js';
   import { load, save } from '../lib/storage.js';
   import { sync } from '../lib/sync.svelte.js';
@@ -137,8 +138,8 @@
     <button class="link" onclick={() => setHideChecked(false)}>{t('hideChecked.show')}</button>
   </div>
 {/if}
-<div class="sheet card" class:hidden={nothingShown}>
-  <ul class="items ungrouped" data-group="" data-empty="" use:sortable={itemSort} class:empty-drop={!tree.ungrouped.length}>
+<div class={['sheet card', { hidden: nothingShown }]}>
+  <ul class={['items ungrouped', { 'empty-drop': !tree.ungrouped.length }]} data-group="" data-empty="" {@attach fromAction(sortable, () => itemSort)}>
     {#each tree.ungrouped as item (item.id)}
       <ItemRow {item} fresh={freshIds.has(item.id)} conflict={conflictIds.has(item.id)} translation={trOf(item)} country={travel?.country} trLang={travel?.lang} linked={linkOn && item.shared} bought={boughtAt(v, list, item)} {onedit} {onshow} />
     {/each}
@@ -147,7 +148,7 @@
     <p class="drop-hint micro">{t('list.ungroupedHint')}</p>
   {/if}
 
-  <div class="groups" class:first={!tree.ungrouped.length} data-parent="" use:sortable={groupSort}>
+  <div class={['groups', { first: !tree.ungrouped.length }]} data-parent="" {@attach fromAction(sortable, () => groupSort)}>
     {#each tree.groups as node (node.group.id)}
       <GroupBlock
         group={node.group}
@@ -156,7 +157,7 @@
         ontoggle={() => toggleCollapsed(node.group.id)}
         onmenu={() => ongroup(node.group)}
         onadd={() => onaddto(node.group.id)}>
-        <ul class="items" data-group={node.group.id} data-empty={t('group.empty')} use:sortable={itemSort}>
+        <ul class="items" data-group={node.group.id} data-empty={t('group.empty')} {@attach fromAction(sortable, () => itemSort)}>
           {#each node.items as item (item.id)}
             <ItemRow {item} fresh={freshIds.has(item.id)} conflict={conflictIds.has(item.id)} translation={trOf(item)} country={travel?.country} trLang={travel?.lang} linked={linkOn && item.shared} bought={boughtAt(v, list, item)} {onedit} {onshow} />
           {/each}
@@ -179,7 +180,7 @@
 
 <section class="shadow card" aria-label={t('inactive.title')}>
   <button class="shadow-head" onclick={toggleShadow} aria-expanded={shadowOpen}>
-    <span class="chev" class:open={shadowOpen}><Icon name="chevron" size={16} /></span>
+    <span class={['chev', { open: shadowOpen }]}><Icon name="chevron" size={16} /></span>
     <span class="title">{t('inactive.title')}</span>
     {#if tree.parked.length}<span class="count mono">{tree.parked.length}</span>{/if}
   </button>
@@ -189,7 +190,7 @@
       <input data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" spellcheck="false" autocomplete="off" class="input" bind:value={shadowText} placeholder={t('inactive.addPh')} aria-label={t('inactive.add')} maxlength="160" />
       <button class="btn" type="submit" disabled={!shadowText.trim()} aria-label={t('inactive.add')}><Icon name="plus" /></button>
     </form>
-    <ul class="items shadow-items" data-parked="1" data-group="" data-empty={shadowEmpty ? t('inactive.empty') : ''} use:sortable={shadowSort}>
+    <ul class="items shadow-items" data-parked="1" data-group="" data-empty={shadowEmpty ? t('inactive.empty') : ''} {@attach fromAction(sortable, () => shadowSort)}>
       {#each tree.shadow.ungrouped as item (item.id)}
         <ItemRow {item} inactive conflict={conflictIds.has(item.id)} linked={linkOn && item.shared} {onedit} />
       {/each}
@@ -202,7 +203,7 @@
             <Icon name="more" size={18} />
           </button>
         </header>
-        <ul class="items shadow-items" data-parked="1" data-group={node.group.id} data-empty={t('inactive.emptyGroup')} use:sortable={shadowSort}>
+        <ul class="items shadow-items" data-parked="1" data-group={node.group.id} data-empty={t('inactive.emptyGroup')} {@attach fromAction(sortable, () => shadowSort)}>
           {#each node.items as item (item.id)}
             <ItemRow {item} inactive conflict={conflictIds.has(item.id)} linked={linkOn && item.shared} {onedit} />
           {/each}

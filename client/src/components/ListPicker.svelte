@@ -21,9 +21,9 @@
 <Sheet title={t('lists.title')} eyebrow={v.space?.name} {onclose}>
   <ul class="lists">
     {#each lists as l (l.id)}
-      {@const p = progress(v, l.id)}
+      {const p = $derived(progress(v, l.id))}
       <li>
-        <button class="pick" class:current={l.id === current.id} onclick={() => onpick(l.id)} aria-current={l.id === current.id}>
+        <button class={['pick', { current: l.id === current.id }]} onclick={() => onpick(l.id)} aria-current={l.id === current.id}>
           <span class="name">{l.name}{#if l.linkId && lists.some((o) => o.id !== l.id && o.linkId === l.linkId)}<span class="linked" title={t('link.title')}><Icon name="link" size={14} /></span>{/if}</span>
           <span class="mono count">{p.done}/{p.total}</span>
           {#if l.id === current.id}<Icon name="check" size={18} />{/if}

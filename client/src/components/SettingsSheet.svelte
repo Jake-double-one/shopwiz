@@ -263,7 +263,7 @@
     <p class="eyebrow">{t('settings.idTitle')}</p>
     <div class="id-row">
       <button type="button" class="id-chip mono" onclick={copyId} title={t('share.copyId')} aria-label={t('share.copyId')}>
-        <span class:masked={!showId}>{showId ? formatSpaceId(spaceId) : '••••-••••-••'}</span>
+        <span class={{ masked: !showId }}>{showId ? formatSpaceId(spaceId) : '••••-••••-••'}</span>
         <Icon name="copy" />
       </button>
       <button type="button" class="btn" onclick={() => (showId = !showId)} aria-pressed={showId} aria-label={t(showId ? 'start.hideId' : 'start.showId')} title={t(showId ? 'start.hideId' : 'start.showId')}>
@@ -307,7 +307,7 @@
         <p class="services">
           {#each trServices.services as x, i (x.provider)}
             {#if i}<span aria-hidden="true">→</span>{/if}
-            <span class="svc">{svcName(x.provider)}<span class="dot" class:ok={x.ok} role="img" aria-label={x.ok ? t('help.svc.ok') : svcProblem(x)} title={x.ok ? t('help.svc.ok') : svcProblem(x)}></span></span>
+            <span class="svc">{svcName(x.provider)}<span class={['dot', { ok: x.ok }]} role="img" aria-label={x.ok ? t('help.svc.ok') : svcProblem(x)} title={x.ok ? t('help.svc.ok') : svcProblem(x)}></span></span>
           {/each}
         </p>
         {#each trServices.services.filter((x) => !x.ok) as x (x.provider)}
@@ -317,7 +317,7 @@
           <div class="usage">
             <p class="micro">{t('help.usage', { service: svcName(x.provider), used: fmtN(x.usage.used), limit: fmtN(x.usage.limit), pct: pctOf(x.usage) })}</p>
             <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax={x.usage.limit} aria-valuenow={x.usage.used} aria-label={svcName(x.provider)}>
-              <span style:width="{Math.min(100, (x.usage.used / x.usage.limit) * 100)}%" class:warn={x.usage.used / x.usage.limit > 0.8}></span>
+              <span style:width="{Math.min(100, (x.usage.used / x.usage.limit) * 100)}%" class={{ warn: x.usage.used / x.usage.limit > 0.8 }}></span>
             </div>
           </div>
         {/each}

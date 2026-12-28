@@ -5,7 +5,7 @@
 
 <div class="toasts" aria-live="polite">
   {#each toasts as tst (tst.id)}
-    <div class="toast" class:alert={tst.kind === 'alert'}>
+    <div class={['toast', { alert: tst.kind === 'alert' }]}>
       <span class="text">{tst.text}</span>
       {#if tst.action}
         <button
