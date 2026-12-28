@@ -5,11 +5,11 @@
   let { group, sub = false, count = 0, collapsed = false, ontoggle, onmenu, onadd, children } = $props();
 </script>
 
-<section class="group" class:sub class:top={!sub} data-id={group.id}>
+<section class={['group', { sub, top: !sub }]} data-id={group.id}>
   <header>
-    <span class="g-handle" class:g-top={!sub} class:g-sub={sub} aria-hidden="true" title={t('group.drag')}><Icon name="grip" size={16} /></span>
+    <span class={['g-handle', { 'g-top': !sub, 'g-sub': sub }]} aria-hidden="true" title={t('group.drag')}><Icon name="grip" size={16} /></span>
     <button class="toggle" onclick={ontoggle} aria-expanded={!collapsed}>
-      <span class="chev" class:open={!collapsed}><Icon name="chevron" size={16} /></span>
+      <span class={['chev', { open: !collapsed }]}><Icon name="chevron" size={16} /></span>
       <span class="name">{group.name}</span>
       {#if count}<span class="count mono">{count}</span>{/if}
     </button>

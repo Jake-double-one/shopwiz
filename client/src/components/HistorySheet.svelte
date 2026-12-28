@@ -119,10 +119,10 @@
   {:else if entries}
     <ol class="log">
       {#each entries as e (e.id)}
-        {@const ids = restorable(e)}
+        {const ids = $derived(restorable(e))}
         <li>
           <span class="when micro">{clock(e.at)}</span>
-          <span class="what"><b class:admin={e.action === 'admin.open'}>{e.by}</b> {describe(e)}</span>
+          <span class="what"><b class={{ admin: e.action === 'admin.open' }}>{e.by}</b> {describe(e)}</span>
           {#if ids?.length && !restored.has(e.id)}
             <button class="btn small" onclick={() => (restoreItems(ids), (restored = new Set([...restored, e.id])))}>{t('restore')}</button>
           {/if}

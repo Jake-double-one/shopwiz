@@ -230,7 +230,7 @@
       <span class="prio-label" id="prio-label">{t('prio.label')}</span>
       <div class="prio-seg" role="radiogroup" aria-labelledby="prio-label">
         {#each [0, 1, -1] as p (p)}
-          <button type="button" role="radio" aria-checked={shownPrio === p} class:up={p > 0} class:down={p < 0} onclick={() => pickPrio(p)}>
+          <button type="button" role="radio" aria-checked={shownPrio === p} class={{ up: p > 0, down: p < 0 }} onclick={() => pickPrio(p)}>
             {#if p}<PrioIcon prio={p} size={13} />{/if}{t(p > 0 ? 'prio.up' : p < 0 ? 'prio.down' : 'prio.normal')}
           </button>
         {/each}
@@ -239,7 +239,7 @@
     {#if partners.length}
       <!-- one switch: on = on the other lists of the list group as well, off = only here -->
       <div class="field link-field">
-        <label class="link-switch" class:on={shared} title={partners.map((l) => l.name).join(' · ')}>
+        <label class={['link-switch', { on: shared }]} title={partners.map((l) => l.name).join(' · ')}>
           <input type="checkbox" role="switch" bind:checked={shared} aria-describedby="link-names" />
           <Icon name="link" size={16} />
           <span>{partners.length === 1 ? t('link.alsoAt', { name: partners[0].name }) : t('link.wholeGroup')}</span>

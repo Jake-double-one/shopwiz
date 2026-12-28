@@ -5,7 +5,7 @@
   let { dx, action, armed, label = '' } = $props();
 </script>
 
-<span class="swipe-strip {action ?? 'none'}" class:armed class:from-left={dx > 0} style:width={`${Math.abs(dx)}px`} aria-hidden="true">
+<span class={[`swipe-strip ${action ?? 'none'}`, { armed, 'from-left': dx > 0 }]} style:width={`${Math.abs(dx)}px`} aria-hidden="true">
   {#if action}
     <Icon name={action === 'check' ? 'check' : action === 'park' ? 'down' : 'plus'} size={18} />
     {#if Math.abs(dx) > 70}<span class="strip-label">{label}</span>{/if}

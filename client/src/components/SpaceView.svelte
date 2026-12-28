@@ -352,7 +352,7 @@
         <span class="space-name">{v.space?.name}</span>
       </button>
       <span class="status" title={statusLabel}>
-        <span class="dot" class:on={sync.status === 'online' && !sync.pendingCount} class:warn={sync.status !== 'online' || sync.pendingCount}></span>
+        <span class={['dot', { on: sync.status === 'online' && !sync.pendingCount, warn: sync.status !== 'online' || sync.pendingCount }]}></span>
         <span class="sr-only">{statusLabel}</span>
       </span>
       <button class="icon-btn" onclick={openHelp} aria-label={t('help.title')} title={t('help.button')}><Icon name="help" /></button>
@@ -392,7 +392,7 @@
           <Icon name="down" size={22} />
         </button>
         {#if list.address}
-          {@const href = navUrl(list.address)}
+          {const href = $derived(navUrl(list.address))}
           <a
             class="nav-btn"
             {href}
@@ -418,8 +418,8 @@
         <button class="people" bind:this={peopleEl} onclick={() => open('people')} aria-label={t('people.title')}>
           <Icon name="users" size={18} />
           {#each peopleOrder.slice(0, peopleFit) as d (d.devId)}
-            <span class="person" class:me={d.devId === myDevId} class:admin={d.admin} title={d.name}>
-              <span class="dot" class:on={sync.online.includes(d.devId)}></span><span class="pname">{d.name}</span>
+            <span class={['person', { me: d.devId === myDevId, admin: d.admin }]} title={d.name}>
+              <span class={['dot', { on: sync.online.includes(d.devId) }]}></span><span class="pname">{d.name}</span>
             </span>
           {/each}
           {#if peopleOrder.length > peopleFit}<span class="person more">+{peopleOrder.length - peopleFit}</span>{/if}

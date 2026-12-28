@@ -98,7 +98,7 @@
     {#if canShare}
       <button class="btn main block" onclick={share}><Icon name="share" />{t('share.button')}</button>
     {/if}
-    <button class="btn block" class:main={!canShare} onclick={() => copy(url, t('share.linkCopied'))}><Icon name="copy" />{t('share.copyLink')}</button>
+    <button class={['btn block', { main: !canShare }]} onclick={() => copy(url, t('share.linkCopied'))}><Icon name="copy" />{t('share.copyLink')}</button>
     <button class="btn block" onclick={() => copy(formatSpaceId(spaceId), t('share.idCopied'))}><Icon name="key" />{t('share.copyId')}</button>
   </div>
   <p class="micro center warn">{t('share.warning')}</p>

@@ -55,7 +55,7 @@
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="overlay" onmousedown={(e) => e.target === e.currentTarget && onclose()} {onkeydown}>
-  <div class="panel" class:wide bind:this={panel} role="dialog" aria-modal="true" aria-label={title} tabindex="-1">
+  <div class={['panel', { wide }]} bind:this={panel} role="dialog" aria-modal="true" aria-label={title} tabindex="-1">
     <header>
       <div class="titles">
         {#if eyebrow}<p class="eyebrow">{eyebrow}</p>{/if}

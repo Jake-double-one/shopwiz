@@ -47,9 +47,9 @@
       </li>
     {/if}
     {#each sorted as d (d.devId)}
-      {@const isMe = d.devId === me?.devId}
+      {const isMe = $derived(d.devId === me?.devId)}
       <li>
-        <span class="dot" class:on={online.includes(d.devId)} title={online.includes(d.devId) ? t('people.online') : t('people.offline')}></span>
+        <span class={['dot', { on: online.includes(d.devId) }]} title={online.includes(d.devId) ? t('people.online') : t('people.offline')}></span>
         <div class="who">
           {#if isMe}
             <input data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" spellcheck="false" autocomplete="off" class="input" bind:value={myName} onblur={saveName} onkeydown={(e) => e.key === 'Enter' && e.currentTarget.blur()} maxlength="40" aria-label={t('people.yourName')} />

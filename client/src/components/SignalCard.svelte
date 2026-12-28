@@ -18,7 +18,7 @@
   }
 </script>
 
-<div class="signal" class:all={sig.kind === 'allDone'} role="alert">
+<div class={['signal', { all: sig.kind === 'allDone' }]} role="alert">
   <div class="text">
     <Icon name={sig.kind === 'allDone' ? 'cart' : 'nav'} size={18} />
     <span><b>{signalText(sig)}</b> <span class="when">· {relTime(sig.at)}</span></span>

@@ -3,6 +3,8 @@ import Sortable from 'sortablejs';
 /**
  * Svelte action: makes a container sortable. The DOM move is reverted right away and
  * `onmove` is called instead – Svelte stays the only one rendering the list.
+ * In a component: {@attach fromAction(sortable, () => params)} – created once, later params
+ * only reach `update`, so a drag in progress is never torn down.
  * params: { group, draggable, handle, onmove({ id, from, to, oldIndex, newIndex }) }
  */
 export function sortable(node, params) {

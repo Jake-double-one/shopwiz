@@ -182,7 +182,7 @@
   }
 </script>
 
-<div class="bar-wrap" class:raised={!!dup || !!pasted || sugg.length > 0}>
+<div class={['bar-wrap', { raised: !!dup || !!pasted || sugg.length > 0 }]}>
   {#if dup}
     <div class="pop card" role="alertdialog" aria-label={t('dup.title')}>
       <p><b>{dup.existing.name}</b> {t('dup.text', { amount: formatAmount(dup.existing.qty, dup.existing.unit) || '1×' })}</p>
@@ -221,7 +221,7 @@
   {:else if sugg.length}
     <ul class="sugg card" role="listbox" id="add-suggestions">
       {#each sugg as s, i (s.norm)}
-        <li role="option" aria-selected={i === active} class:active={i === active}>
+        <li role="option" aria-selected={i === active} class={{ active: i === active }}>
           <button class="pick" onmousedown={(e) => e.preventDefault()} onclick={() => pick(s)}>
             <span class="s-name">{s.name}</span>
             {#if s.placement}<span class="micro">{s.placement.group}{s.placement.subgroup ? ` › ${s.placement.subgroup}` : ''}</span>{/if}
@@ -242,7 +242,7 @@
     {#if pressing}<span class="hold-line" aria-hidden="true" style:--hold={`${HOLD_MS}ms`}></span>{/if}
     <div class="target">
       <label class="sr-only" for="add-target">{t('add.target')}</label>
-      <select id="add-target" class="target-select" class:set={!!target} value={target ?? ''} onchange={(e) => (target = e.target.value || null)}>
+      <select id="add-target" class={['target-select', { set: !!target }]} value={target ?? ''} onchange={(e) => (target = e.target.value || null)}>
         <option value="">{learned ? `→ ${learned.group}${learned.subgroup ? ` › ${learned.subgroup}` : ''}` : t('add.auto')}</option>
         {#each options as o (o.id)}
           <option value={o.id}>{o.depth ? `  ${o.parent} › ${o.label}` : o.label}</option>
@@ -253,9 +253,7 @@
       {/if}
       <button
         type="button"
-        class="prio-pick"
-        class:up={prio > 0}
-        class:down={prio < 0}
+        class={['prio-pick', { up: prio > 0, down: prio < 0 }]}
         onclick={cyclePrio}
         title={t('prio.pickHint')}
         aria-label={`${t('prio.label')}: ${t(prio > 0 ? 'prio.up' : prio < 0 ? 'prio.down' : 'prio.normal')}`}>
@@ -265,8 +263,7 @@
       {#if partners.length}
         <button
           type="button"
-          class="link-pick"
-          class:on={share}
+          class={['link-pick', { on: share }]}
           aria-pressed={share}
           onclick={() => (shareFlip = !shareFlip)}
           title={share ? t('link.addAll', { names: [list.name, ...partners.map((l) => l.name)].join(', ') }) : t('link.addHere', { name: list.name })}>
@@ -278,7 +275,7 @@
     <div class="row">
       <input data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" spellcheck="false"
         bind:this={input}
-        class="input"
+        class={['input', { holding: pressing }]}
         bind:value={text}
         oninput={() => ((showSugg = true), (active = -1))}
         onfocus={() => (showSugg = true)}
@@ -286,7 +283,6 @@
         {onkeydown}
         {onpaste}
         placeholder={pressing ? t('add.holding') : t('add.placeholder')}
-        class:holding={pressing}
         aria-label={t('add.placeholder')}
         aria-autocomplete="list"
         aria-controls="add-suggestions"
@@ -294,9 +290,7 @@
         enterkeyhint="done"
         maxlength="160" />
       <button
-        class="btn main add"
-        class:idle={!parsed.name}
-        class:pressing
+        class={['btn main add', { idle: !parsed.name, pressing }]}
         type="submit"
         aria-label={t('add.button')}
         title={t('add.longPress')}

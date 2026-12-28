@@ -22,7 +22,7 @@
   <p class="note">{t('help.intro')}</p>
   <div class="topics">
     {#each TOPICS as topic (topic)}
-      <section class="topic" class:open={open === topic}>
+      <section class={['topic', { open: open === topic }]}>
         <button class="head" aria-expanded={open === topic} onclick={() => (open = open === topic ? null : topic)}>
           <span class="chev"><Icon name="chevron" size={16} /></span>
           <span>{t(`help.${topic}.title`)}</span>
