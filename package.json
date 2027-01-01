@@ -41,5 +41,10 @@
     "svelte-check": "^4.8.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@fastify/static": {
+      "glob": "^15.0.14"
+    }
   }
 }
